@@ -21,6 +21,7 @@ struct ScrollieApp: App {
             ScrollMenuContent()
         } label: {
             Image(systemName: controller.isActive ? "computermouse.fill" : "computermouse")
+                .accessibilityLabel(controller.isActive ? "Scrollie, active" : "Scrollie, inactive")
         }
         .menuBarExtraStyle(.window)
     }
