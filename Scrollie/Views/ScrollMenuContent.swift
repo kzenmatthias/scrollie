@@ -73,6 +73,7 @@ private struct StatusBadge: View {
             Circle()
                 .fill(isActive ? Color.green : Color.secondary)
                 .frame(width: 8, height: 8)
+                .accessibilityHidden(true)
             Text(isActive ? "Active" : "Inactive")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -110,12 +111,16 @@ private struct SpeedSlider: View {
                     .foregroundStyle(.secondary)
             }
             .font(.subheadline)
+            // The slider itself carries the name and the value for VoiceOver.
+            .accessibilityHidden(true)
             Slider(
                 value: $value,
                 in: ScrollController.factorRange,
                 step: ScrollController.factorStep
             )
             .controlSize(.small)
+            .accessibilityLabel(title)
+            .accessibilityValue(Text(value, format: .percent.precision(.fractionLength(0))))
         }
     }
 }
